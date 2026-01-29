@@ -1,0 +1,188 @@
+/* ===== SEÇÃO: ATENDIMENTO ===== */
+
+.secao-atendimento {
+  padding: 80px 0;
+  background: linear-gradient(
+    var(--branco) 0%, 
+    var(--azul-claro) 100%
+  );
+}
+
+.container-atendimento {
+  width: min(1150px, 92%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 56px;
+  align-items: center;
+} 
+
+/* CARD ESQUERDA */
+.atendimento__card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 28px;
+  overflow: hidden; /* MUITO IMPORTANTE */
+  background: linear-gradient(
+    180deg,
+    var(--azul-principal) 0%,
+    var(--azul-escuro) 100%
+  );
+  box-shadow: var(--sombra-suave);
+}
+
+.atendimento__card::after {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.18), transparent 55%);
+  transform: translate(15%, 10%);
+  pointer-events: none;
+}
+
+.atendimento__foto {
+  width: 100%;
+  height: 380px; /* AQUI você controla o tamanho da foto */
+}
+
+.atendimento__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* ESSENCIAL */
+  object-position: center top;
+}
+
+.atendimento__info {
+  padding: 26px 28px 32px;
+  color: #fff;
+}
+
+.atendimento__nome {
+  font-family: var(--fonte-titulo--);
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.atendimento__cargo {
+  opacity: 0.9;
+  margin-bottom: 22px;
+}
+
+.atendimento__botao-whats {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--verde-cta);
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--fonte-titulo--);
+  font-weight: 700;
+  padding: 14px 18px;
+  border-radius: 14px;
+  box-shadow: var(--sombra-cta);
+  transition: transform 0.25s ease, filter 0.25s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.atendimento__botao-whats:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.03);
+}
+
+.atendimento__botao-icone {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+}
+
+/* CONTEÚDO DIREITA */
+.atendimento__titulo {
+  font-family: var(--fonte-titulo--);
+  color: var(--azul-escuro);
+  font-size: clamp(2.1rem, 3.2vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.05;
+  margin: 0 0 14px;
+}
+
+.atendimento__descricao {
+  font-family: var(--fonte-texto--);
+  color: var(--cinza-texto);
+  font-size: 1.18rem;
+  font-weight: 500;
+  max-width: 54ch;
+  margin: 0 0 26px;
+}
+
+.atendimento__lista {
+  display: grid;
+  gap: 16px;
+}
+
+/* ITENS (mini cards) */
+.item-atendimento {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 14px;
+  align-items: center;
+
+  background: #fff;
+  border: 1px solid rgba(10, 31, 68, 0.08);
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: 0 10px 22px rgba(10, 31, 68, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.item-atendimento:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 18px 34px rgba(10, 31, 68, 0.12);
+}
+
+.item-atendimento__icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  background: linear-gradient( 
+    rgb(0, 39, 148) 0%,
+      rgb(0, 23, 88) 100%
+   );
+  border: 1.5px solid rgba(0, 26, 65, 0.71);
+}
+
+.item-atendimento__icone img {
+   height: 2.7em;
+   width: 2.7em;
+}
+
+.item-atendimento__titulo {
+  font-family: var(--fonte-titulo--);
+  color: var(--azul-escuro);
+  font-size: 1.1rem;
+  margin: 0 0 4px;
+  font-weight: 800;
+}
+
+.item-atendimento__desc {
+  font-family: var(--fonte-texto--);
+  color: var(--cinza-texto);
+  margin: 0;
+}
+
+/* RESPONSIVO */
+@media (max-width: 980px) {
+  .container-atendimento {
+    grid-template-columns: 1fr;
+  }
+
+  .atendimento__card {
+    max-width: 520px;
+  }
+}
+

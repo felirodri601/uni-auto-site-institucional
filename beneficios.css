@@ -1,0 +1,180 @@
+.beneficios {
+  padding: 84px 6%;
+  background: var(--branco);
+}
+
+.beneficios__cabecalho {
+  text-align: center;
+  max-width: 920px;
+  margin: 0 auto 56px;
+}
+
+.beneficios__titulo {
+  font-family: var(--fonte-titulo--);
+  font-size: 2.6rem;
+  color: var(--azul-escuro);
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+
+.beneficios__subtitulo {
+  font-family: var(--fonte-texto--);
+  font-size: 1.1rem;
+  color: var(--cinza-texto);
+  line-height: 1.6;
+}
+
+/* GRID */
+.beneficios__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 28px;
+}
+
+/* CARD */
+.card-beneficio {
+  position: relative;
+  background: var(--branco);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--sombra-suave);
+  border: 1px solid rgba(11, 93, 215, 0.674); 
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.card-beneficio:hover {
+  transform: translateY(-6px) scale(1.06);
+  box-shadow: 0 22px 44px rgba(10, 31, 68, 0.14);
+  border-color: rgba(0, 30, 81, 0.84);
+}
+
+/* TOPO (identidade do card) */
+.card-beneficio__topo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 12px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--azul-principal) 0%,
+    rgba(11, 94, 215, 0.40) 55%,
+    rgba(11, 94, 215, 0) 100%
+  );
+}
+
+/* SLOT DO ÍCONE (você coloca depois) */
+.card-beneficio__icone {
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
+  background: rgba(0, 109, 192, 0.756);
+  margin: 12px 0 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-beneficio__icone img {
+  height: 5em;
+  width: 5em;
+}
+
+/* TIPOGRAFIA */
+.card-beneficio__titulo {
+  font-family: var(--fonte-titulo--);
+  font-size: 1.22rem;
+  color: var(--azul-escuro);
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+
+.card-beneficio__texto {
+  font-family: var(--fonte-texto--);
+  font-size: 0.98rem;
+  color: var(--cinza-texto);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+/* DETALHE (tipo “mini-tag” de confiança) */
+.card-beneficio__detalhe {
+  font-family: var(--fonte-texto--);
+  font-size: 0.92rem;
+  color: rgba(71, 85, 105, 0.95);
+  background: rgba(234, 242, 255, 0.9);
+  border: 1px solid rgba(11, 94, 215, 0.12);
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+/* BLOCO MAIS VANTAGENS */
+.beneficios__extras {
+  margin-top: 64px;
+  padding: 40px 48px;
+background: linear-gradient(
+    135deg,
+    rgba(7, 30, 70, 0.95) 0%,
+    rgba(2, 48, 109, 0.92) 50%,
+    rgba(3, 40, 95, 0.85) 100%
+  );
+  border-radius: 20px;
+  border: solid rgba(0, 162, 255, 0.784);
+}
+
+.beneficios__extras-titulo {
+  font-family: var(--fonte-titulo--);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--branco);
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+}
+
+.beneficios__extras-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 40px;
+}
+
+.beneficios__extras-lista li {
+  position: relative;
+  font-family: var(--fonte-texto--);
+  font-size: 0.98rem;
+  color: var(--branco);
+  padding-left: 28px;
+  line-height: 1.5;
+}
+
+/* CHECK */
+.beneficios__extras-lista li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+
+  color: var(--verde-cta);
+  font-weight: 700;
+}
+
+
+/* RESPONSIVO */
+@media (max-width: 520px) {
+  .beneficios {
+    padding: 64px 5%;
+  }
+
+  .beneficios__titulo {
+    font-size: 2.1rem;
+  }
+
+  .card-beneficio {
+    padding: 22px;
+  }
+}
