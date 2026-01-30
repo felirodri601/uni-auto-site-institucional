@@ -94,6 +94,7 @@
 .card-beneficio__texto {
   font-family: var(--fonte-texto--);
   font-size: 0.98rem;
+  font-weight: 500;
   color: var(--cinza-texto);
   line-height: 1.6;
   margin-bottom: 14px;

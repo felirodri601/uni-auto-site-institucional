@@ -1,0 +1,212 @@
+/* ===== SEÇÃO: COMO FUNCIONA ===== */
+.secao-como-funciona{
+  padding: 90px 0;
+  background: linear-gradient(180deg, var(--branco) 0%, var(--azul-claro) 100%);
+}
+
+.container-como{
+  width: min(1150px, 92%);
+  margin: 0 auto;
+}
+
+.como-topo{
+  text-align: center;
+  margin-bottom: 46px;
+}
+
+.como-eyebrow{
+  font-family: var(--fonte-titulo--);
+  letter-spacing: 0.18em;
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: rgba(0, 30, 81, 0.7);
+  margin: 0 0 10px;
+}
+
+.como-titulo{
+  font-family: var(--fonte-titulo--);
+  font-weight: 700;
+  color: var(--azul-escuro);
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  line-height: 1.06;
+  margin: 0 0 12px;
+}
+
+.como-subtitulo{
+  margin: 0 auto;
+  max-width: 62ch;
+  color: var(--cinza-texto);
+  font-family: var(--fonte-texto--);
+  font-weight: 500;
+  font-size: 1.12rem;
+}
+
+/* grid */
+.como-grid{
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* linha conectando (premium) */
+.como-grid::before{
+  content:"";
+  position:absolute;
+  left: 20px;
+  right: 20px;
+  top: 38px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 30, 81, 0.12),
+    rgba(0, 30, 81, 0.22),
+    rgba(0, 30, 81, 0.12)
+  );
+  z-index: 0;
+}
+
+/* card */
+.passo{
+  position: relative;
+  z-index: 1;
+  background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(10, 31, 68, 0.10);
+  border-radius: 18px;
+  padding: 18px 18px 16px;
+  box-shadow: 0 14px 34px rgba(10, 31, 68, 0.08);
+  transition: transform 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease;
+  min-height: 230px;
+  overflow: hidden;
+}
+
+.passo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 55px; /* controla o "tamanho" do charme */
+  
+  background: linear-gradient(
+    to top,
+    rgba(11, 94, 215, 0.12), /* azul bem suave */
+    rgba(11, 93, 215, 0.105),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+.passo:hover{
+  transform: translateY(-6px) scale(1.06);
+  box-shadow: 0 22px 44px rgba(10, 31, 68, 0.14);
+  border-color: rgba(0, 30, 81, 0.28);
+}
+
+/* topo do card */
+.passo-cabeca{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.passo-num{
+  font-family: var(--fonte-titulo--);
+  font-weight: 900;
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: var(--azul-escuro);
+  background: rgba(11, 94, 215, 0.10);
+  border: 1px solid rgba(11, 94, 215, 0.18);
+}
+
+/* espaço pro ícone (você coloca depois) */
+.passo-icone{
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(0,39,148,0.12), rgba(0,23,88,0.06));
+  border: 1.5px solid rgba(0, 26, 65, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* textos */
+.passo-titulo{
+  font-family: var(--fonte-titulo--);
+  color: var(--azul-escuro);
+  font-weight: 900;
+  font-size: 1.08rem;
+  margin: 0 0 8px;
+}
+
+.passo-texto{
+  font-family: var(--fonte-texto--);
+  font-weight:600;
+  color: var(--cinza-texto);
+  margin: 0 0 14px;
+  line-height: 1.5;
+}
+
+.passo-detalhe{
+  margin: 0;
+  font-family: var(--fonte-titulo--);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: rgba(0, 30, 81, 0.78);
+  font-weight: 600;
+}
+
+/* CTA da seção */
+.como-cta{
+  margin-top: 26px;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.como-botao{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: var(--verde-cta);
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--fonte-titulo--);
+  font-weight: 800;
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.como-botao:hover{
+  transform: translateY(-2px) scale(1.05);
+  filter: brightness(1.03);
+  box-shadow: var(--sombra-cta);
+}
+
+.como-cta-ajuda{
+  margin: 0;
+  font-family: var(--fonte-texto--);
+  color: rgba(2, 15, 22, 0.874);
+}
+
+/* responsivo */
+@media (max-width: 1100px){
+  .como-grid{
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .como-grid::before{ display:none; }
+}
+
+@media (max-width: 560px){
+  .como-grid{
+    grid-template-columns: 1fr;
+  }
+}
